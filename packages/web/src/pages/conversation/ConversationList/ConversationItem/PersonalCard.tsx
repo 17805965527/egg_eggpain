@@ -17,7 +17,7 @@ const PersonalCard = ({ upperText, senderId, avatarInfo, nickname }: Props) => {
 			upperText={upperText}
 			senderId={senderId}
 			blockClassName="w-4/5"
-			innerBlockClassName="w-full pb-1 bg-white before:bg-white"
+			innerBlockClassName="w-full pb-1 group-[.friend]:bg-[#F0F0F0] group-[.friend]:before:bg-[#F0F0F0] bg-white before:bg-white"
 		>
 			<div className="flex flex-col pl-1">
 				<div className="flex flex-1 items-center border-black/5 border-b pb-2">

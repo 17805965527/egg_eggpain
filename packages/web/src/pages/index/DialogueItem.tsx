@@ -67,7 +67,7 @@ const DialogueItem = ({ itemId, className }: Props) => {
 			className={twMerge(
 				"relative flex cursor-pointer items-center p-4 after:absolute after:bottom-0 after:w-full after:border-gray-200 after:border-b",
 				styles["chat-item"],
-				isPinned && "bg-[rgba(237,237,237,1)]",
+				isPinned && "bg-white",
 				className,
 			)}
 			metaData={

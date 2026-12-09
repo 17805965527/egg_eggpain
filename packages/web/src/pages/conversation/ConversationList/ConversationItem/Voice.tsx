@@ -21,7 +21,7 @@ const Voice = ({ senderId, upperText, duration, role, isRead, showStt, stt }: Pr
 			<CommonBlock
 				senderId={senderId}
 				upperText={upperText}
-				innerBlockClassName="w-full group-[.friend]:bg-white group-[.mine]:bg-[#8CE97F] group-[.friend]:before:bg-white group-[.mine]:before:bg-[#8CE97F]"
+				innerBlockClassName="w-full group-[.friend]:bg-[#F0F0F0] group-[.mine]:bg-[#8CE97F] group-[.friend]:before:bg-[#F0F0F0] group-[.mine]:before:bg-[#8CE97F]"
 				blockStyle={{
 					width: `${duration <= 10 ? 30 + duration * 2.2 : 52}%`,
 					maxWidth: "52%",
@@ -49,7 +49,7 @@ const Voice = ({ senderId, upperText, duration, role, isRead, showStt, stt }: Pr
 					hideAvatar
 					upperText={undefined}
 					senderId={senderId}
-					innerBlockClassName="bg-white"
+					innerBlockClassName="group-[.friend]:bg-[#F0F0F0] group-[.friend]:before:bg-[#F0F0F0] bg-white before:bg-white"
 					blockClassName="!mt-1"
 				>
 					{stt}

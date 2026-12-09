@@ -182,10 +182,10 @@ const MomentsLayout = () => {
           }
         `}
 			/>
-			<div className="pointer-events-none absolute z-20 w-full bg-transparent" ref={portalRef} />
+			<div className="pointer-events-none absolute z-30 w-full bg-transparent" ref={portalRef} />
 			<div
 				className={twJoin(
-					"absolute z-20 grid w-full grid-cols-3 px-4 py-2 text-white",
+					"absolute z-30 grid w-full grid-cols-3 px-4 py-2 text-white",
 					!hide && isDesktop && "mt-10",
 					bgExpand && "transition-all duration-300",
 				)}
@@ -194,11 +194,13 @@ const MomentsLayout = () => {
 					opacity: bgExpand ? 0 : navbarStyle.opacity,
 				}}
 			>
-				<BackFilledSVG
-					fill="currentColor"
-					className="h-5 w-5 cursor-pointer"
-					onClick={() => navigate(-1)}
-				/>
+				<div className="w-fit rounded-full bg-black/40 p-1">
+					<BackFilledSVG
+						fill="white"
+						className="h-5 w-5 cursor-pointer"
+						onClick={() => navigate("/")}
+					/>
+				</div>
 				<div className="text-center font-medium">
 					{barUseBlack && t("wechatPage.moments.title")}
 				</div>

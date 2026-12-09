@@ -29,7 +29,7 @@ const File = ({ upperText, senderId, fileData }: Props) => {
 		<CommonBlock
 			upperText={upperText}
 			senderId={senderId}
-			innerBlockClassName="w-[222px] cursor-pointer bg-white before:bg-white p-2"
+			innerBlockClassName="w-[222px] cursor-pointer group-[.friend]:bg-[#F0F0F0] group-[.friend]:before:bg-[#F0F0F0] bg-white before:bg-white p-2"
 			onClick={download}
 		>
 			<div className="flex min-h-12 items-center justify-between gap-3">

@@ -1,5 +1,8 @@
+import EMOJI_SPRITE from "@/assets/emoji-sprite.png";
 import type { BaseEditor, Descendant } from "slate";
 import type { ReactEditor } from "slate-react";
+
+export const EMOJI_SPRITE_URL = `url(${EMOJI_SPRITE})`;
 
 export const withInlines = (editor: BaseEditor & ReactEditor) => {
 	const { isInline, isVoid, markableVoid } = editor;
