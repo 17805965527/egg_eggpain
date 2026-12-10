@@ -9,18 +9,29 @@ import ReactDOM from "react-dom/client";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { initDBImagesCacheStore } from "./db";
 import { routes } from "./router/index.tsx";
+import { schedulePush, syncFromServer } from "./stateV2/sync.ts";
 import { mainStore } from "./stateV2/store.ts";
 import { initDayjs } from "./time.ts";
 
-initDayjs();
-initDBImagesCacheStore();
+const start = async () => {
+	initDayjs();
+	initDBImagesCacheStore();
 
-const router = createBrowserRouter(routes);
+	if (await syncFromServer()) {
+		window.location.reload();
+		return;
+	}
+	schedulePush();
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-	<React.StrictMode>
-		<Provider store={mainStore}>
-			<RouterProvider router={router} />
-		</Provider>
-	</React.StrictMode>,
-);
+	const router = createBrowserRouter(routes);
+
+	ReactDOM.createRoot(document.getElementById("root")!).render(
+		<React.StrictMode>
+			<Provider store={mainStore}>
+				<RouterProvider router={router} />
+			</Provider>
+		</React.StrictMode>,
+	);
+};
+
+void start();

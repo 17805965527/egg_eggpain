@@ -1,5 +1,6 @@
 import { createJSONStorage, atomWithStorage as jotaiAtomWithStorage } from "jotai/utils";
 import type { SyncStorage } from "jotai/vanilla/utils/atomWithStorage";
+import { schedulePush } from "./sync";
 
 const storage = createJSONStorage();
 
@@ -15,6 +16,7 @@ function atomWithStorage<Value>(key: string, initialValue: Value) {
 			...storage,
 			setItem: (...params) => {
 				storage.setItem(...params);
+				schedulePush();
 				storageEventEmitter.dispatchEvent(new CustomEvent(STORAEG_UPDATE_KEY, { detail: params }));
 			},
 		} as SyncStorage<Value>,
