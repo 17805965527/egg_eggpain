@@ -60,6 +60,13 @@ export default defineConfig({
 	server: {
 		host: "0.0.0.0",
 		port: 4444,
+		https:
+			process.env.PWA_HTTPS === "1"
+				? {
+						key: fs.readFileSync(fileURLToPath(new URL(".cert/key.pem", import.meta.url))),
+						cert: fs.readFileSync(fileURLToPath(new URL(".cert/cert.pem", import.meta.url))),
+					}
+				: undefined,
 	},
 	resolve: {
 		alias: {

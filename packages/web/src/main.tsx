@@ -35,3 +35,9 @@ const start = async () => {
 };
 
 void start();
+
+if ("serviceWorker" in navigator) {
+	window.addEventListener("load", () => {
+		navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+	});
+}
