@@ -1,10 +1,12 @@
 import fs from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import svgr from "vite-plugin-svgr";
 
+<<<<<<< HEAD
 type MiddlewareServer = {
 	middlewares: {
 		use: (handler: (req: IncomingMessage, res: ServerResponse, next: () => void) => void) => void;
@@ -81,10 +83,59 @@ const lanStateSyncPlugin = () => ({
 	name: "lan-state-sync",
 	configureServer: attachStateSync,
 	configurePreviewServer: attachStateSync,
+=======
+const DATA_FILE = fileURLToPath(new URL(".data/app-data.json", import.meta.url));
+
+const handleDataRequest = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
+	res.setHeader("Content-Type", "application/json; charset=utf-8");
+	if (req.method === "GET") {
+		let content = "{}";
+		try {
+			if (fs.existsSync(DATA_FILE)) content = fs.readFileSync(DATA_FILE, "utf-8");
+		} catch {
+			content = "{}";
+		}
+		res.end(content);
+		return;
+	}
+	if (req.method === "POST") {
+		let body = "";
+		req.on("data", (chunk) => {
+			body += chunk;
+		});
+		req.on("end", () => {
+			try {
+				const parsed: unknown = JSON.parse(body);
+				if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+					throw new Error("invalid payload");
+				}
+				fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
+				fs.writeFileSync(DATA_FILE, JSON.stringify(parsed, null, 2), "utf-8");
+				res.end(JSON.stringify({ ok: true }));
+			} catch (error) {
+				res.statusCode = 400;
+				res.end(JSON.stringify({ ok: false, error: String(error) }));
+			}
+		});
+		return;
+	}
+	next();
+};
+
+const appDataSyncPlugin = (): Plugin => ({
+	name: "app-data-sync",
+	configureServer(server) {
+		server.middlewares.use("/__sync/data", handleDataRequest);
+	},
+	configurePreviewServer(server) {
+		server.middlewares.use("/__sync/data", handleDataRequest);
+	},
+>>>>>>> 9f7789558c26ff7614aef1678420501433b51a56
 });
 
 // https://vitejs.dev/config/
 export default defineConfig({
+<<<<<<< HEAD
 	plugins: [
 		react({ jsxImportSource: "@emotion/react" }),
 		svgr(),
@@ -92,7 +143,19 @@ export default defineConfig({
 	],
 	server: {
 		host: true,
+=======
+	plugins: [appDataSyncPlugin(), react({ jsxImportSource: "@emotion/react" }), svgr()],
+	server: {
+		host: "0.0.0.0",
+>>>>>>> 9f7789558c26ff7614aef1678420501433b51a56
 		port: 4444,
+		https:
+			process.env.PWA_HTTPS === "1"
+				? {
+						key: fs.readFileSync(fileURLToPath(new URL(".cert/key.pem", import.meta.url))),
+						cert: fs.readFileSync(fileURLToPath(new URL(".cert/cert.pem", import.meta.url))),
+					}
+				: undefined,
 	},
 	resolve: {
 		alias: {

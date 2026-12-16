@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 const CACHE_NAME = "wechat-online-v1";
 const APP_SHELL = ["./", "./index.html", "./favicon.svg", "./manifest.webmanifest"];
 
@@ -35,3 +36,14 @@ self.addEventListener("fetch", (event) => {
 			.catch(() => caches.match("./index.html")),
 	);
 });
+=======
+self.addEventListener("install", () => {
+	self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+	event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener("fetch", () => {});
+>>>>>>> 9f7789558c26ff7614aef1678420501433b51a56
