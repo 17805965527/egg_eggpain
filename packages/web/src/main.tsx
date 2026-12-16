@@ -9,11 +9,19 @@ import ReactDOM from "react-dom/client";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { initDBImagesCacheStore } from "./db";
 import { routes } from "./router/index.tsx";
+import { startLanSync } from "./stateV2/lanSync";
 import { mainStore } from "./stateV2/store.ts";
 import { initDayjs } from "./time.ts";
 
 initDayjs();
 initDBImagesCacheStore();
+startLanSync();
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+	window.addEventListener("load", () => {
+		navigator.serviceWorker.register("/sw.js").catch(() => {});
+	});
+}
 
 const router = createBrowserRouter(routes);
 

@@ -40,11 +40,11 @@ const BottomNavbar = () => {
 
 	return (
 		<canBeDetected.div
-			className="grid grid-cols-4 bg-[#f8f8f8]"
+			className="grid h-[50px] shrink-0 grid-cols-4 border-black/[0.06] border-t bg-[#F7F7F7]"
 			metaData={{ treeItemDisplayName: "底部导航栏" }}
 		>
 			<canBeDetected.div
-				className="flex cursor-pointer flex-col items-center justify-center space-y-1 py-2"
+				className="flex h-full cursor-pointer flex-col items-center justify-center space-y-0.5 py-1.5"
 				metaData={{
 					type: EMetaDataType.NavigationBar,
 					index: EBottomNavBars.WECHAT,
@@ -62,17 +62,17 @@ const BottomNavbar = () => {
 					hidden={WECHAT.badgeHide}
 				>
 					<WechatSVG
-						className="h-7 w-7"
-						fill={WECHAT.activated ? "#39CD80" : "white"}
-						stroke={WECHAT.activated ? "unset" : "black"}
+						className="h-[26px] w-[26px]"
+						fill={WECHAT.activated ? "#07C160" : "white"}
+						stroke={WECHAT.activated ? "unset" : "#999999"}
 					/>
 				</Badge>
-				<span className={twJoin("text-xs", WECHAT.activated && "text-[#07C160]")}>
+				<span className={twJoin("text-[10px] text-[#999999]", WECHAT.activated && "!text-[#07C160]")}>
 					{t("wechatPage.bottomNavbar.wechat")}
 				</span>
 			</canBeDetected.div>
 			<canBeDetected.div
-				className="flex cursor-pointer flex-col items-center justify-center space-y-1 py-2"
+				className="flex h-full cursor-pointer flex-col items-center justify-center space-y-0.5 py-1.5"
 				metaData={{
 					type: EMetaDataType.NavigationBar,
 					index: EBottomNavBars.ADDRESS_BOOK,
@@ -90,17 +90,17 @@ const BottomNavbar = () => {
 					hidden={ADDRESS_BOOK.badgeHide}
 				>
 					{ADDRESS_BOOK.activated ? (
-						<AddressBookFilledSVG fill="#39CD80" className="h-7 w-7" />
+						<AddressBookFilledSVG fill="#07C160" className="h-[26px] w-[26px]" />
 					) : (
-						<AddressBookOutlinedSVG className="h-7 w-7" fill="black" />
+						<AddressBookOutlinedSVG className="h-[26px] w-[26px]" fill="#999999" />
 					)}
 				</Badge>
-				<span className={twJoin("text-xs", ADDRESS_BOOK.activated && "text-[#07C160]")}>
+				<span className={twJoin("text-[10px] text-[#999999]", ADDRESS_BOOK.activated && "!text-[#07C160]")}>
 					{t("wechatPage.bottomNavbar.contacts")}
 				</span>
 			</canBeDetected.div>
 			<canBeDetected.div
-				className="flex cursor-pointer flex-col items-center justify-center space-y-1 py-2"
+				className="flex h-full cursor-pointer flex-col items-center justify-center space-y-0.5 py-1.5"
 				metaData={{
 					type: EMetaDataType.NavigationBar,
 					index: EBottomNavBars.DISCOVER,
@@ -118,17 +118,17 @@ const BottomNavbar = () => {
 					hidden={DISCOVER.badgeHide}
 				>
 					{DISCOVER.activated ? (
-						<DiscoverFilledSVG fill="#39CD80" className="h-7 w-7" />
+						<DiscoverFilledSVG fill="#07C160" className="h-[26px] w-[26px]" />
 					) : (
-						<DiscoverOutlinedSVG className="h-7 w-7" fill="black" />
+						<DiscoverOutlinedSVG className="h-[26px] w-[26px]" fill="#999999" />
 					)}
 				</Badge>
-				<span className={twJoin("text-xs", DISCOVER.activated && "text-[#07C160]")}>
+				<span className={twJoin("text-[10px] text-[#999999]", DISCOVER.activated && "!text-[#07C160]")}>
 					{t("wechatPage.bottomNavbar.discover")}
 				</span>
 			</canBeDetected.div>
 			<canBeDetected.div
-				className="flex cursor-pointer flex-col items-center justify-center space-y-1 py-2"
+				className="flex h-full cursor-pointer flex-col items-center justify-center space-y-0.5 py-1.5"
 				metaData={{
 					type: EMetaDataType.NavigationBar,
 					index: EBottomNavBars.MY,
@@ -146,12 +146,12 @@ const BottomNavbar = () => {
 					hidden={MY.badgeHide}
 				>
 					{MY.activated ? (
-						<PeopleFilledSVG fill="#39CD80" className="h-7 w-7" />
+						<PeopleFilledSVG fill="#07C160" className="h-[26px] w-[26px]" />
 					) : (
-						<PeopleOutlinedSVG className="h-7 w-7" fill="black" />
+						<PeopleOutlinedSVG className="h-[26px] w-[26px]" fill="#999999" />
 					)}
 				</Badge>
-				<span className={twJoin("text-xs", MY.activated && "text-[#07C160]")}>
+				<span className={twJoin("text-[10px] text-[#999999]", MY.activated && "!text-[#07C160]")}>
 					{t("wechatPage.bottomNavbar.me")}
 				</span>
 			</canBeDetected.div>

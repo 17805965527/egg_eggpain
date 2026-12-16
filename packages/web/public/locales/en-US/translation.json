@@ -47,7 +47,8 @@
 			"clearImg": "Clear Image Cache",
 			"clearFriends": "Delete all randomly added friends?",
 			"device": {
-				"auto": "Auto"
+				"auto": "Auto",
+				"android1800": "Android 1800×2400 (4x preview)"
 			}
 		},
 		"tourTip1": "Click the switch on the right editing mode. Select a block on the canvas in the middle and edit the page in WYSIWYG (What You See Is What You Get) mode.",
@@ -114,7 +115,8 @@
 			"search": "Search",
 			"nearby": "Nearby",
 			"games": "Games",
-			"mp": "Mini Programs"
+			"mp": "Mini Programs",
+			"shopping": "Shopping"
 		},
 		"my": {
 			"wid": "Weixin ID",

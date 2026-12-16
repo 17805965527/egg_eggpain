@@ -28,7 +28,7 @@ const My = () => {
 	return (
 		<>
 			<canBeDetected.div
-				className="flex cursor-pointer flex-col pt-8 pr-3 pb-6 pl-9"
+				className="flex cursor-pointer flex-col pt-[var(--wx-profile-top-padding)] pr-3 pb-6 pl-9"
 				onClick={() => {
 					navigate("/my/profile-edit");
 				}}
@@ -61,11 +61,11 @@ const My = () => {
 					</div>
 				</div>
 			</canBeDetected.div>
-			<div className="flex-1 bg-[rgba(237,237,237,1)]">
+			<div className="min-h-0 flex-1 overflow-y-auto bg-[#EDEDED]">
 				<List className="mt-1.5">
 					<List.Item
 						withJump
-						icon={<PAYLOGO_OUTLINED_SVG fill="#39CD80" />}
+						icon={<PAYLOGO_OUTLINED_SVG fill="#07C160" />}
 						onClick={() => navigate("/service")}
 					>
 						{t("wechatPage.my.services")}

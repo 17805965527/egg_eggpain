@@ -6,3 +6,8 @@ img {
   @apply select-none;
   -webkit-user-drag: none;
 }
+
+[data-slate-placeholder] {
+  color: #b2b2b2 !important;
+  opacity: 1 !important;
+}

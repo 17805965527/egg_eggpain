@@ -76,7 +76,7 @@ const ConversationList = () => {
 
 	return (
 		<canBeDetected.div
-			className="flex flex-1 flex-col-reverse overflow-auto bg-white p-3"
+			className="flex flex-1 flex-col-reverse overflow-auto bg-[#EDEDED] px-2 py-2"
 			metaData={{
 				type: EMetaDataType.ConversationList,
 				index: conversationId,
@@ -97,12 +97,20 @@ const ConversationList = () => {
 						}
 					}
 				}}
-				className="mb-auto space-y-4"
+				className="mb-auto"
 				onSort={() => {
 					rebuildTree();
 				}}
 			>
-				{conversationList.map((item) => {
+				{conversationList.map((item, index) => {
+					const previousItem = conversationList[index - 1];
+					const sameSender =
+						previousItem &&
+						previousItem.role === item.role &&
+						(item.role === "mine" || previousItem.senderId === item.senderId) &&
+						previousItem.type !== EConversationType.centerText &&
+						item.type !== EConversationType.centerText;
+					const spacingClassName = index === 0 ? "mt-0" : sameSender ? "mt-1" : "mt-3";
 					const operations: StaticMetaData.InjectMetaData["operations"] = [
 						{
 							onClick: handleOperationDelete.bind(null, item.id),
@@ -140,6 +148,7 @@ const ConversationList = () => {
 							className={twJoin(
 								"group flex flex-col",
 								item.role,
+								spacingClassName,
 								isEdit && "cursor-grab",
 							)}
 							key={item.id}

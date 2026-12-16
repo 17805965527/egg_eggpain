@@ -31,26 +31,26 @@ const ConversationFooter = () => {
 
 	return (
 		<div className="flex flex-col">
-			<div className="flex flex-col border-t bg-[#F6F6F6] p-2">
+			<div className="flex flex-col border-black/[0.06] border-t bg-[#EDEDED] px-2 py-1.5">
 				<div className="flex w-full items-end space-x-2">
-					<VoiceSVG fill="#000" className="h-8 w-8" />
+					<VoiceSVG fill="#181818" className="h-8 w-8 shrink-0 p-[3px]" />
 					<Input {...inputComponentProps} />
 					{showEmojiPanel ? (
 						<KeyboardOutlinedSVG
-							fill="#000"
-							className="h-8 w-8 cursor-pointer"
+							fill="#181818"
+							className="h-8 w-8 shrink-0 cursor-pointer p-[3px]"
 							onClick={() => setShowEmojiPanel((v) => !v)}
 						/>
 					) : (
 						<StickerOutlinedSVG
-							fill="#000"
-							className="h-8 w-8 cursor-pointer"
+							fill="#181818"
+							className="h-8 w-8 shrink-0 cursor-pointer p-[3px]"
 							onClick={() => setShowEmojiPanel((v) => !v)}
 						/>
 					)}
 					<Add2OutlinedSVG
-						fill="#000"
-						className="h-8 w-8 cursor-pointer"
+						fill="#181818"
+						className="h-8 w-8 shrink-0 cursor-pointer p-[3px]"
 						onClick={() => {
 							setMode("edit");
 							const nodesAtoms = getNodesAtomsValueSnapshot();

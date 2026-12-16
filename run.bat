@@ -2,6 +2,6 @@
 @echo off
 title WeChat Online
 
-cd /d E:\wechat-online
+cd /d "%~dp0"
 
 cmd /k "pnpm run dev"

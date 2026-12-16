@@ -3,6 +3,7 @@ import { mainStore } from "./store";
 
 export enum MOBILE_LIST {
 	AUTO = "auto",
+	ANDROID_1800_2400 = "Android 1800x2400",
 	IPHONE_12_PRO = "iPhone 12 Pro",
 	IPHONE_14_PRO_MAX = "iPhone 14 Pro Max",
 	IPHONE_XR = "iPhone XR",
@@ -12,6 +13,7 @@ export enum MOBILE_LIST {
 
 export const MOBILE_LIST_LABEL = {
 	[MOBILE_LIST.AUTO]: "menu.mainBlock.device.auto",
+	[MOBILE_LIST.ANDROID_1800_2400]: "menu.mainBlock.device.android1800",
 	[MOBILE_LIST.IPHONE_14_PRO_MAX]: "iPhone 14 Pro Max",
 	[MOBILE_LIST.IPHONE_12_PRO]: "iPhone 12 Pro",
 	[MOBILE_LIST.IPHONE_XR]: "iPhone XR",
@@ -20,6 +22,10 @@ export const MOBILE_LIST_LABEL = {
 };
 
 export const SCREEN_SIZE = {
+	[MOBILE_LIST.ANDROID_1800_2400]: {
+		width: 450,
+		height: 600,
+	},
 	[MOBILE_LIST.IPHONE_14_PRO_MAX]: {
 		width: 430,
 		height: 932,
@@ -42,7 +48,10 @@ export const SCREEN_SIZE = {
 	},
 };
 
-export const deviceAtom = atomWithStorage<MOBILE_LIST>("device", MOBILE_LIST.AUTO);
+export const deviceAtom = atomWithStorage<MOBILE_LIST>(
+	"device-android",
+	MOBILE_LIST.ANDROID_1800_2400,
+);
 
 window.setDevice = (v) => {
 	mainStore.set(deviceAtom, v as MOBILE_LIST);

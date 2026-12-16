@@ -22,7 +22,7 @@ const MainSection = () => {
 	return (
 		<>
 			<canBeDetected.div
-				className="flex flex-1 flex-col overflow-y-auto bg-white"
+				className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-white"
 				id="contacts-container"
 				innerRef={scrollRef}
 				data-wheel-id={DATA_WHEEL_ID}
@@ -31,10 +31,10 @@ const MainSection = () => {
 					treeItemDisplayName: (data) => `通讯录（${data.length - 1}位好友）`,
 				}}
 			>
-				<div className="flex bg-[rgba(237,237,237,1)] px-2 pb-3">
-					<div className="flex flex-1 items-center justify-center rounded-[4px] bg-white p-2 text-xs">
-						<SearchOutlinedSVG fill="rgba(0, 0, 0, 0.5)" width={17} height={16} />
-						<span className="ml-2 opacity-50">{t("wechatPage.main.search")}</span>
+				<div className="flex bg-[#EDEDED] px-2 pb-2">
+					<div className="flex h-9 flex-1 items-center justify-center rounded-[6px] bg-white text-[14px] text-[#888888]">
+						<SearchOutlinedSVG fill="#888888" width={15} height={15} />
+						<span className="ml-2">{t("wechatPage.main.search")}</span>
 					</div>
 				</div>
 				<TopMenus />

@@ -17,9 +17,9 @@ const Contacts = () => {
 
 	return (
 		<>
-			<div className="grid grid-cols-3 justify-center bg-[rgba(237,237,237,1)] px-4 py-2">
+			<div className="grid h-[var(--wx-header-height)] grid-cols-3 items-center justify-center bg-[#EDEDED] px-3">
 				<div />
-				<div className="flex items-center justify-center font-medium">
+				<div className="flex items-center justify-center text-[17px] font-semibold text-[#181818]">
 					{t("wechatPage.contacts.title")}
 				</div>
 				<div

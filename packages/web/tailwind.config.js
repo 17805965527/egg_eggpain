@@ -3,6 +3,20 @@ export default {
 	content: ["./index.html", "./src/**/*.{ts,js,jsx,tsx}"],
 	theme: {
 		extend: {
+			fontFamily: {
+				sans: [
+					"-apple-system",
+					"BlinkMacSystemFont",
+					"PingFang SC",
+					"Hiragino Sans GB",
+					"Microsoft YaHei",
+					"Noto Sans CJK SC",
+					"Noto Sans",
+					"Segoe UI",
+					"Roboto",
+					"sans-serif",
+				],
+			},
 			colors: {
 				antDaybreakBlue: {
 					1: "#e6f4ff",

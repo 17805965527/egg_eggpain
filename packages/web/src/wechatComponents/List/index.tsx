@@ -57,7 +57,7 @@ export const ListItem = ({
 			{renderTextPrevNode()}
 			<div
 				className={twMerge(
-					"relative flex flex-1 items-center border-black/5 border-b py-3 pr-3 group-last/item:border-none",
+					"relative flex flex-1 items-center border-black/5 border-b py-4 pr-3 group-last/item:border-none",
 					rightClassName,
 				)}
 			>

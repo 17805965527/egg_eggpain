@@ -61,11 +61,15 @@ const CommonBlock = <P extends AnyObject>({
 
 	return (
 		<>
-			{upperText && <div className="m-auto text-black/50 text-xs">{upperText}</div>}
+			{upperText && (
+				<div className="m-auto py-1 text-center text-[12px] leading-4 text-[#888888]">
+					{upperText}
+				</div>
+			)}
 			<div className="flex flex-col group-[.mine]:items-end group-[.friend]:items-start">
 				<div
 					className={twMerge(
-						"relative flex max-w-[85%] items-start space-x-3 group-[.mine]:ml-auto group-[.mine]:flex-row-reverse group-[.mine]:space-x-reverse",
+						"relative flex max-w-[88%] items-start space-x-3 group-[.mine]:ml-auto group-[.mine]:flex-row-reverse group-[.mine]:space-x-reverse",
 						blockClassName,
 					)}
 					style={blockStyle}
@@ -74,14 +78,16 @@ const CommonBlock = <P extends AnyObject>({
 					<h.img
 						src={avatarInfo}
 						className={twJoin(
-							"h-10 w-10 min-w-10 cursor-pointer rounded object-cover object-center",
+							"h-10 w-10 min-w-10 cursor-pointer rounded-[6px] object-cover object-center",
 							hideAvatar && "invisible",
 						)}
 						onClick={debouncedHandleClick}
 					/>
 					<div className="min-w-0">
 						{isGroupChat && senderId !== MYSELF_ID && !hideSenderName && (
-							<div className="mb-1 text-gray-400 text-xs">{remark ?? nickname}</div>
+							<div className="mb-0.5 text-[12px] leading-4 text-[#888888]">
+								{remark ?? nickname}
+							</div>
 						)}
 						<canBeDetected.div
 							css={css`
@@ -90,7 +96,7 @@ const CommonBlock = <P extends AnyObject>({
             }
           `}
 							className={twMerge(
-								"group-[.friend]:before:-left-[1px] group-[.mine]:before:-right-[1px] group-[.mine]:before:-rotate-[135deg] relative max-w-full break-words rounded-lg p-[10px] before:absolute before:top-[6px] before:h-7 before:w-7 before:rounded-sm group-[.friend]:before:rotate-45",
+								"group-[.friend]:before:-left-[1px] group-[.mine]:before:-right-[1px] group-[.mine]:before:-rotate-[135deg] relative max-w-full break-words rounded-[6px] px-3 py-[9px] text-[17px] leading-[24px] text-[#181818] before:absolute before:top-[11px] before:h-4 before:w-4 before:rounded-[1px] group-[.friend]:before:rotate-45",
 								innerBlockClassName,
 							)}
 							{...(innerBlockProps as P)}

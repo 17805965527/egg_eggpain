@@ -1,0 +1,19 @@
+{
+  "name": "在线模拟微信工具",
+  "short_name": "微信模拟",
+  "description": "用于演示的微信界面模拟器",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDEDED",
+  "theme_color": "#07C160",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

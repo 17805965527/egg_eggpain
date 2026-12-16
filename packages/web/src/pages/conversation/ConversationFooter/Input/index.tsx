@@ -57,7 +57,7 @@ const Input = ({ showEmojiPanel, setShowEmojiPanel }: Props) => {
 							}
 						}
 					}}
-					className="rounded bg-white px-2 py-1 caret-wechatBrand-3 focus:outline-none"
+					className="min-h-9 rounded-[6px] bg-white px-3 py-[7px] text-[17px] leading-[22px] text-[#181818] caret-wechatBrand-3 focus:outline-none"
 					renderElement={(props) => <Element {...props} />}
 					onKeyDown={(ev) => {
 						if (ev.key === "Enter") {

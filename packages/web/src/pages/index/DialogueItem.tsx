@@ -65,7 +65,7 @@ const DialogueItem = ({ itemId, className }: Props) => {
 	return (
 		<canBeDetected.div
 			className={twMerge(
-				"relative flex cursor-pointer items-center p-4 after:absolute after:bottom-0 after:w-full after:border-gray-200 after:border-b",
+				"relative flex h-16 cursor-pointer items-center px-4 after:absolute after:bottom-0 after:w-full after:border-[#D9D9D9] after:border-b",
 				styles["chat-item"],
 				isPinned && "bg-white",
 				className,
@@ -119,18 +119,18 @@ const DialogueItem = ({ itemId, className }: Props) => {
 					<GroupAvatarMini memberIds={groupInfo!.memberIds} />
 				) : (
 					<h.img
-						className="h-10 w-10 rounded-[4px] object-cover object-center"
+						className="h-10 w-10 rounded-[6px] object-cover object-center"
 						src={displayAvatar}
 					/>
 				)}
 			</Badge>
 			<div className="ml-3 flex flex-1 flex-col space-y-1 overflow-hidden">
 				<div className="flex items-center justify-between">
-					<span className="font-normal">{displayName}</span>
-					<span className="text-gray-400 text-xs">{lastMessageTime}</span>
+					<span className="truncate text-[17px] text-[#181818]">{displayName}</span>
+					<span className="text-[13px] text-[#888888]">{lastMessageTime}</span>
 				</div>
 				<div className="flex items-center">
-					<span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-gray-400 text-sm">
+					<span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-sm text-[#888888]">
 						{lastMessage}
 					</span>
 					{isMuted && <img className="w-4" src={MUTED_SVG} />}
@@ -148,7 +148,7 @@ const GroupAvatarMini = ({ memberIds }: { memberIds: string[] }) => {
 
 	return (
 		<div
-			className="grid h-10 w-10 gap-[1px] overflow-hidden rounded-[4px] bg-[#E0E0E0] place-items-center"
+			className="grid h-10 w-10 gap-[1px] overflow-hidden rounded-[6px] bg-[#E0E0E0] place-items-center"
 			style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}
 		>
 			{count === 3 && <div />}

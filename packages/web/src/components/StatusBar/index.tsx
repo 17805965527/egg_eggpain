@@ -1,4 +1,5 @@
 import { EMetaDataType } from "@/stateV2/detectedNode";
+import { MOBILE_LIST, deviceAtom } from "@/stateV2/device";
 import { statusBarAtom, statusBarConfigAtom, statusBarMountNodeAtom } from "@/stateV2/statusBar";
 import { ClockCircleOutlined } from "@ant-design/icons";
 import { useInterval, useUpdate } from "ahooks";
@@ -23,6 +24,8 @@ import SignalNoneSVG from "./assets/signalNone.svg?react";
 import WifiSVG from "./assets/wifi.svg?react";
 
 const StatusBar = () => {
+	const device = useAtomValue(deviceAtom);
+	const isAndroid = device === MOBILE_LIST.ANDROID_1800_2400;
 	const mountNode = useAtomValue(statusBarMountNodeAtom);
 	const [{ backgroundColor, theme }, setStatusBar] = useAtom(statusBarAtom);
 	const { hide, signalIconType, batteryIconType, networkIconType } =
@@ -148,7 +151,8 @@ const StatusBar = () => {
 			<canBeDetected.div
 				innerRef={divRef}
 				className={twJoin(
-					"flex items-center justify-between py-2 pr-6 pl-10",
+					"flex h-[var(--wx-status-height)] items-center justify-between",
+					isAndroid ? "px-3 text-[13px]" : "py-2 pr-6 pl-10 text-[15px]",
 					hide && "hidden",
 					isMount && "pointer-events-auto z-10",
 				)}
@@ -164,7 +168,7 @@ const StatusBar = () => {
 				<div className={twJoin("font-semibold", darkTheme && "text-white")}>
 					{dayjs().format("HH:mm")}
 				</div>
-				<div className="flex items-center space-x-2">
+				<div className={twJoin("flex items-center", isAndroid ? "space-x-1.5" : "space-x-2")}>
 					{getSignalIcon()}
 					{getNetworkIcon()}
 					{getBatteryIcon()}

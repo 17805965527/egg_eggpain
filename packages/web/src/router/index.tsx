@@ -1,10 +1,12 @@
 import App from "@/App";
+import RequireAuth from "@/components/RequireAuth";
 import Contacts from "@/pages/contacts";
 import Conversation from "@/pages/conversation";
 import Discover from "@/pages/discover";
 import Friend from "@/pages/friend";
 import GroupConversation from "@/pages/group-conversation";
 import WechatIndex from "@/pages/index";
+import Login from "@/pages/Login";
 import MomentsIndex from "@/pages/moments";
 import MomentDetail from "@/pages/moments/Detail";
 import MomentsLayout from "@/pages/moments/Layout";
@@ -25,8 +27,16 @@ export interface ICommonRouteHandle {
 
 export const routes: RouteObject[] = [
 	{
+		path: "/login",
+		element: <Login />,
+	},
+	{
 		path: "/",
-		element: <App />,
+		element: (
+			<RequireAuth>
+				<App />
+			</RequireAuth>
+		),
 		children: [
 			{
 				index: true,

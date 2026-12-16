@@ -6,6 +6,8 @@
 	"scripts": {
 		"dev": "pnpm -F @wechat-online/web run dev",
 		"build": "pnpm -F @wechat-online/web run build",
+		"server": "pnpm -F @wechat-online/server run start",
+		"account:add": "pnpm -F @wechat-online/server run account:add",
 		"biome:migrate": "biome migrate --write",
 		"lint": "biome lint .",
 		"lint:fix": "biome lint --write .",

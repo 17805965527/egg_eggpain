@@ -15,32 +15,32 @@ const ConversationHeader = () => {
 	const navigate = useModeNavigate();
 
 	return (
-		<div className="grid grid-cols-3 border-black/5 border-b bg-[#F5F5F5] px-4 py-2">
+		<div className="grid h-[var(--wx-header-height)] grid-cols-3 items-center border-black/[0.06] border-b bg-[#EDEDED] px-3">
 			<div className="flex items-center">
 				<BackFilledSVG
-					fill="black"
-					className="h-5 w-5 cursor-pointer"
+					fill="#181818"
+					className="h-[22px] w-[22px] cursor-pointer"
 					onClick={() => {
 						navigate("/");
 					}}
 				/>
-				{
-					unreadCount.count > 0 && (<canBeDetected.div
-						className="ml-1 rounded-2xl bg-[rgba(0,0,0,0.15)] px-2 py-[2px] text-xs"
+				{unreadCount.count > 0 && (
+					<canBeDetected.div
+						className="ml-1 rounded-full bg-black/10 px-1.5 py-px text-[11px] leading-4 text-[#181818]"
 						metaData={{
 							type: EMetaDataType.UnreadCount,
 							treeItemDisplayName: "未读消息数",
 						}}
 					>
 						{unreadCount.count}
-					</canBeDetected.div>)
-				}
+					</canBeDetected.div>
+				)}
 			</div>
-			<div className="flex items-center justify-center">
+			<div className="flex items-center justify-center text-[17px] font-semibold text-[#181818]">
 				{friendProfile?.remark ?? friendProfile?.nickname}
 			</div>
 			<div className="flex items-center justify-end">
-				<MoreFilledSVG fill="black" className="h-5 w-5" />
+				<MoreFilledSVG fill="#181818" className="h-[22px] w-[22px]" />
 			</div>
 		</div>
 	);
