@@ -58,6 +58,7 @@ const pushSnapshot = async () => {
 };
 
 export const schedulePush = () => {
+	if (__APP_BUILD__) return;
 	if (pushTimer) clearTimeout(pushTimer);
 	pushTimer = setTimeout(() => {
 		pushTimer = undefined;

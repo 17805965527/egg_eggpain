@@ -5,6 +5,10 @@
 	"packageManager": "pnpm@9.1.0",
 	"scripts": {
 		"dev": "pnpm -F @wechat-online/web run dev",
+		"dev:app": "pnpm -F @wechat-online/web run dev:app",
+		"build:app": "pnpm -F @wechat-online/web run build:app",
+		"seed:app": "pnpm -F @wechat-online/web run seed:app",
+		"build:single": "pnpm -F @wechat-online/web run build:single",
 		"build": "pnpm -F @wechat-online/web run build",
 		"server": "pnpm -F @wechat-online/server run start",
 		"account:add": "pnpm -F @wechat-online/server run account:add",

@@ -22,6 +22,8 @@ declare module "slate" {
 }
 
 declare global {
+	const __APP_BUILD__: boolean;
+
 	interface DisplayMediaStreamOptions {
 		preferCurrentTab?: boolean;
 	}

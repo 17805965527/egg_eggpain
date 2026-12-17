@@ -5,6 +5,10 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "tsc && vite build",
+		"dev:app": "set VITE_APP_BUILD=1&& vite build --watch",
+		"build:app": "set VITE_APP_BUILD=1&& vite build",
+		"build:single": "set VITE_SINGLE_BUILD=1&& vite build && node scripts/inline-single.mjs",
+		"seed:app": "node scripts/update-app-seed.mjs",
 		"preview": "vite preview",
 		"cap:add:android": "cap add android",
 		"cap:add:ios": "cap add ios",

@@ -13,23 +13,33 @@ const App = () => {
 
 	return (
 		<ConfigProvider locale={ANTD_LANG_MAP[i18n.language as keyof typeof ANTD_LANG_MAP]}>
-			<div className="grid h-screen grid-cols-3 overflow-hidden max-lg:grid-cols-1">
-				<AntdApp className="max-lg:hidden">
-					<LeftPanel />
-				</AntdApp>
+			<div className={__APP_BUILD__ ? "h-screen" : "grid h-screen grid-cols-3 overflow-hidden max-lg:grid-cols-1"}>
+				{!__APP_BUILD__ && (
+					<AntdApp className="max-lg:hidden">
+						<LeftPanel />
+					</AntdApp>
+				)}
 				<div
-					className="flex min-h-0 items-end justify-center overflow-auto border-orange-400 border-r border-l border-dashed max-lg:border-none"
+					className={
+						__APP_BUILD__
+							? "flex h-screen flex-col"
+							: "flex min-h-0 items-end justify-center overflow-auto border-orange-400 border-r border-l border-dashed max-lg:border-none"
+					}
 					id="center"
 				>
-					<div className="border">
-						<TopPopover>
-							<Screen />
-						</TopPopover>
-					</div>
+					{__APP_BUILD__ ? (
+						<Screen />
+					) : (
+						<div className="border">
+							<TopPopover>
+								<Screen />
+							</TopPopover>
+						</div>
+					)}
 				</div>
-				<RightPanel />
+				{!__APP_BUILD__ && <RightPanel />}
 			</div>
-			<Tour />
+			{!__APP_BUILD__ && <Tour />}
 		</ConfigProvider>
 	);
 };
